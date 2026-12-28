@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Мурлингва · Вход преподавателя</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fcfaf6;color:#292344;font:17px/1.5 system-ui}main{width:min(92%,480px);margin:9vh auto;background:white;border:1px solid #e5dfd9;border-radius:28px;padding:24px}small{font-weight:bold;color:#6247c3}h1{font-size:28px;margin:10px 0}input,button{display:block;padding:14px;margin:8px 0;border-radius:14px;border:1px solid #ddd;width:100%;font:inherit}button{background:#6045c8;font-weight:bold;color:white;cursor:pointer}#feedback{color:#993432}a{color:#6247c3}</style>
+<main><small>✦ Мурлингва</small><h1>Вход преподавателя</h1><p>Вставь личный ключ из файла Milo_Access.txt. Для открытия журнала понадобится и его прежний пароль.</p>
+<form><label>Ключ доступа<input required autocomplete="off" type="password" autocapitalize="off" spellcheck="false" maxlength="80"></label><button>Открыть кабинет</button></form><p role="status" id="feedback"></p><a href="./">К занятиям для учеников</a></main>
+<script>
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();const field=document.querySelector('input'),btn=document.querySelector('button'),out=document.getElementById('feedback')
+ let code=field.value.trim();field.value='';btn.disabled=true;out.textContent='Открываю…'
+ try{
+ let r=await fetch('office.bin',{cache:'no-store'});if(!r.ok)throw Error('network')
+ let a=new Uint8Array(await r.arrayBuffer())
+ let k=await crypto.subtle.importKey('raw',Uint8Array.from(atob(code.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt'])
+ let s=await crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},k,a.slice(12))
+ document.open();document.write(new TextDecoder().decode(s));document.close()
+ }catch(err){out.textContent=err.name==='TypeError'||err.message==='network'?'Не удалось загрузить кабинет. Проверь интернет.':'Не удалось открыть кабинет. Скопируй только ключ целиком.';btn.disabled=false}
+}
+</script></html>

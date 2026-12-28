@@ -1,4 +1,31 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Winter Post • English 5</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><script>(()=>{
+if(window.top!==window)return
+let p=location.pathname,h=location.hash,lock='milo.personal.tab.1',star=/^\/starcat\/(index\.html)?$/.test(p)
+function pinned(){try{return sessionStorage.getItem(lock)}catch{return null}}
+function pin(url){try{sessionStorage.setItem(lock,url)}catch{}}
+const isTask=/^#s1\./.test(h)&&['/go.html','/learn.html'].includes(p),play=star&&/^#play-[a-f0-9]{64}$/.test(h)
+function check(){
+ const v=pinned()
+ if(v&&v!==location.pathname+location.hash&&/^\/(go\.html#s1\.|learn\.html#s1\.|starcat\/(index\.html)?#play-)/.test(v)){
+ document.documentElement.style.visibility='hidden';history.replaceState(null,"",v);location.reload();return true
+ }
+}
+const previous=pinned()
+if((isTask||play||star&&/^#([a-f0-9]{64}|parent-)/.test(h)||p==='/go.html'&&h||p==='/learn.html'&&h.startsWith('#v1.'))&&previous!==p+h)try{sessionStorage.removeItem(lock)}catch{}
+if(!isTask&&!play&&!(star&&/^#[a-f0-9]{64}$/.test(h))&&check())return
+if(play)pin(p+h)
+if(star&&(h||location.search.includes('invite=1'))){
+ let st=document.createElement('style');st.textContent='a.milo-home{display:none!important}';document.head.appendChild(st)
+}
+if(p==='/'||p==='/index.html'){
+ if(['#journal','#together','#build'].includes(h)){location.replace('/teacher.html'+h);return}
+}
+if(p==='/learn.html'&&h==='#build'){location.replace('/teacher.html#build');return}
+window.addEventListener('pageshow',e=>{if(e.persisted)check()})
+window.addEventListener('hashchange',e=>{if(/^#(s1\.|play-|parent-)/.test(location.hash)){e.stopImmediatePropagation();location.reload();return}if(check()){e.stopImmediatePropagation();return}
+ if(p==='/go.html'||p==='/learn.html'||play||['#journal','#together','#build'].includes(location.hash)){e.stopImmediatePropagation();location.reload()}},true)
+})()
+</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Winter Post • English 5</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f1e5;color:#103e40;font:17px/1.5 system-ui}header,footer,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between;padding:18px 0}main{width:min(1100px,93%);margin:auto}strong,h1,h2{font-family:Georgia,serif}strong{font-size:27px}small,.tag{font:bold 12px system-ui;letter-spacing:1.6px;text-transform:uppercase;color:#b23329}button,select{cursor:pointer;background:#fffdf6;color:inherit;font:600 16px system-ui;border:1px solid #c8d2c8;border-radius:14px;padding:12px 17px;min-height:46px;max-width:100%}button:hover{border-color:#11635a;background:#e6f4ea}button:active{transform:scale(.97)}nav{flex-wrap:nowrap;overflow:auto;padding:5px 0 16px}nav button{white-space:nowrap;flex:auto;background:none;border:none;padding:10px;font-size:15px}.active,.active:hover{background:#124d4c;color:white}.red,.red:hover{background:#bf392c;color:white;border:0;padding:15px 25px}.paper{background:#fffdf6;border-radius:26px;box-shadow:0 6px 24px #44321a0d;overflow:hidden;border:1px solid #dedacc;position:relative}.paper:before{content:'';display:block;height:7px;background:repeating-linear-gradient(-50deg,#c34634 0 14px,transparent 14px 26px,#205b60 26px 40px,transparent 40px 52px)}article{padding:clamp(20px,4vw,48px);animation:appear .32s}.hero{display:grid;grid-template-columns:45% 55%;align-items:stretch}.scene{position:relative;min-height:300px;background:url(fox.png) center/cover;overflow:hidden}.scene i{position:absolute;color:white;animation:fall 7s linear infinite}h1{font-size:clamp(44px,5.2vw,72px);line-height:1.01;margin:18px 0;letter-spacing:-2px}h1 em{color:#bc382d}h2{font-size:clamp(30px,4vw,43px);line-height:1.1;margin:10px 0}p{margin:13px 0 20px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{background:#f7f3e7;padding:15px;border-radius:18px;display:grid;gap:8px;align-content:start}.tile b{font-size:21px}.tile span{font-size:32px}.tile button{padding:8px}.tile button:first-of-type{background:#e2eee6}.box{padding:22px;border-radius:18px;background:#ecf3eb;margin:16px 0;font:23px/1.55 Georgia}.good{color:#116544;background:#dcf4df}.bad{color:#9e3327;background:#fbe3db}#feedback{margin-top:12px;font-weight:600}.question{font-size:24px;margin:17px 0}.stamp{color:#b23329;border:2px dashed;border-radius:9px;padding:6px 10px;transform:rotate(-4deg);font:bold 14px Georgia}dialog{border:none;border-radius:20px;max-width:min(92%,580px);color:inherit;padding:28px}dialog::backdrop{background:#07363799}summary{cursor:pointer;padding:10px 0;font-weight:600}textarea{width:100%;font:21px/1.6 Georgia;padding:18px;color:inherit;border:1px solid #b5caba;background:#fffaf0;border-radius:14px}footer{font-size:15px}.done{color:#166749}#notice{color:#ab3022}
 @keyframes fall{from{top:-10%}to{top:105%;transform:translateX(32px)}}@keyframes appear{from{opacity:.2;transform:translateY(6px)}}

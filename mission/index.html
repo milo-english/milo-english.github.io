@@ -1,4 +1,31 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Star Cat • Звёздная миссия</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><script>(()=>{
+if(window.top!==window)return
+let p=location.pathname,h=location.hash,lock='milo.personal.tab.1',star=/^\/starcat\/(index\.html)?$/.test(p)
+function pinned(){try{return sessionStorage.getItem(lock)}catch{return null}}
+function pin(url){try{sessionStorage.setItem(lock,url)}catch{}}
+const isTask=/^#s1\./.test(h)&&['/go.html','/learn.html'].includes(p),play=star&&/^#play-[a-f0-9]{64}$/.test(h)
+function check(){
+ const v=pinned()
+ if(v&&v!==location.pathname+location.hash&&/^\/(go\.html#s1\.|learn\.html#s1\.|starcat\/(index\.html)?#play-)/.test(v)){
+ document.documentElement.style.visibility='hidden';history.replaceState(null,"",v);location.reload();return true
+ }
+}
+const previous=pinned()
+if((isTask||play||star&&/^#([a-f0-9]{64}|parent-)/.test(h)||p==='/go.html'&&h||p==='/learn.html'&&h.startsWith('#v1.'))&&previous!==p+h)try{sessionStorage.removeItem(lock)}catch{}
+if(!isTask&&!play&&!(star&&/^#[a-f0-9]{64}$/.test(h))&&check())return
+if(play)pin(p+h)
+if(star&&(h||location.search.includes('invite=1'))){
+ let st=document.createElement('style');st.textContent='a.milo-home{display:none!important}';document.head.appendChild(st)
+}
+if(p==='/'||p==='/index.html'){
+ if(['#journal','#together','#build'].includes(h)){location.replace('/teacher.html'+h);return}
+}
+if(p==='/learn.html'&&h==='#build'){location.replace('/teacher.html#build');return}
+window.addEventListener('pageshow',e=>{if(e.persisted)check()})
+window.addEventListener('hashchange',e=>{if(/^#(s1\.|play-|parent-)/.test(location.hash)){e.stopImmediatePropagation();location.reload();return}if(check()){e.stopImmediatePropagation();return}
+ if(p==='/go.html'||p==='/learn.html'||play||['#journal','#together','#build'].includes(location.hash)){e.stopImmediatePropagation();location.reload()}},true)
+})()
+</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Star Cat • Звёздная миссия</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0a1032 radial-gradient(ellipse at 68% 28%,#253a83,transparent 68%) fixed;color:#f8fbff;font:600 18px/1.35 system-ui,sans-serif}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 22% 17%,#fff,transparent),radial-gradient(2px 2px at 77% 55%,#a7dcff,transparent),radial-gradient(1px 1px at 38% 72%,white,transparent);background-size:139px 129px,213px 169px,83px 97px;z-index:-1}
 main{width:min(1100px,94%);margin:auto;min-height:100svh;display:flex;flex-direction:column;padding:16px 0}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}header,footer{justify-content:space-between}header{font-weight:900;letter-spacing:1px}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;background:#24366b;border:1px solid #5164a0;border-radius:17px;min-height:48px;padding:10px 17px;transition:transform .15s}button:active{transform:translateY(3px) scale(.97)}button:disabled{opacity:.42;cursor:default}.gold,.go{color:#172043;background:#ffcf54;border:0;box-shadow:0 5px #de8731;font-weight:900}.go{padding:16px 32px;font-size:23px}.mint{color:#6af1db}.yellow{color:#ffcf54}section{margin:auto 0;text-align:center;padding:16px 0}.hero{display:grid;grid-template-columns:47% 53%;align-items:center;text-align:left;padding-left:4%}svg{display:block;width:100%}.cat{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}h1,h2,p{margin:0 0 16px}h1{font-size:clamp(43px,6.6vw,80px);line-height:1;font-weight:1000;letter-spacing:-.045em}h2{font-size:clamp(26px,4vw,43px);line-height:1.13;font-weight:900}p,small{color:#c3d3f7}small{font-size:15px}.tag{font-size:14px;letter-spacing:2px;font-weight:900;color:#6af1db;margin-bottom:12px}.route{display:flex;justify-content:space-around;position:relative;margin:15px 0 6px}.route:before{content:'';position:absolute;top:24px;width:87%;border-top:2px dashed #51659d;z-index:-1}.route button{border:none;background:none;padding:0;flex:1;font-size:14px}.orb{display:block;margin:0 auto 9px;width:47px;height:47px;border-radius:50%;background:linear-gradient(150deg,#ffffff73,transparent 40%),linear-gradient(20deg,transparent 34%,#ffffff47 35% 45%,transparent 46% 52%,#fff3 53% 58%,transparent 59%),var(--c);box-shadow:inset -7px -8px #10154944;line-height:47px;font-size:24px}.active .orb{outline:3px solid white;outline-offset:4px}.active{color:#ffda79}.tile,.big{background:#f5fbff;color:#152653;box-shadow:0 7px #98b3eb;border:none;font:bold clamp(52px,9vw,100px)/1.2 Arial,sans-serif;width:min(23vw,192px);height:clamp(104px,19vh,166px);border-radius:26px}.big{display:grid;place-items:center;margin:0 auto 22px;background:#a4f5ea;box-shadow:0 6px #4ba9bc}.choices{gap:clamp(10px,2.4vw,28px);margin:22px auto 15px}.ok{background:#75efbf;box-shadow:0 6px #29a38e}.bad{background:#ffcfaa;box-shadow:0 6px #d88064}.msg{min-height:36px;font-size:20px;color:#ffdb78}.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:430px;margin:auto}.stars button{padding:0;background:#223771;border:0;font-size:clamp(31px,6vh,52px);color:#ffd557}.stars .lit{background:#137476;color:white}.word{font:bold clamp(72px,13vw,135px) Arial;margin:15px auto;display:flex;justify-content:center;gap:7px}.word span{border-bottom:5px solid #6af1db;min-width:.95em}.word.join{gap:0}.join span{min-width:0;border-color:transparent}.pic{font-size:64px}dialog{background:#172554;color:white;border:1px solid #647eba;border-radius:25px;padding:24px;width:min(92%,700px);max-height:88svh}dialog::backdrop{background:#050724ce}dialog p{font-size:16px}dialog button{margin:4px}dialog b{color:#7ef4dc}.close{position:sticky;top:0;float:right}footer{padding-bottom:8px}.mini{font-size:15px}.mark{background:#13204e;border-radius:16px;padding:10px 14px}.move{font-size:86px}.logo{background:none;border:none;padding:0;font-weight:1000;letter-spacing:1px}
@@ -14,7 +41,7 @@ dialog{width:min(94%,810px)}details{padding:12px 0;border-top:1px solid #45578c}
 .milo-home svg{width:18px;height:18px}.milo-home:hover{text-decoration:underline}
 @media print{.milo-home{display:none}}
 main{padding-top:2px}</style>
-<main><a class="milo-home" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Все тренажёры</a><header><button class="logo" onclick="home()">✦ STAR <span class="mint">CAT</span></button><div class="row"><span class="mark yellow" id="score"></span><button class="mini" id="clock" onclick="pauseClock()">00:00</button><button class="mini" onclick="guide()">Учителю</button></div></header><small id="warn" class="yellow"></small><span id="soundState" style="align-self:center;height:18px;font-size:13px;color:#75efbf" aria-live="polite"></span><div id="map"></div><section id="stage">Открой файл в браузере с поддержкой JavaScript.</section><footer id="foot"></footer></main>
+<main><a class="milo-home" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Все тренажёры</a><header><button class="logo" onclick="home()">✦ STAR <span class="mint">CAT</span></button><div class="row"><span class="mark yellow" id="score"></span><button class="mini" id="clock" onclick="pauseClock()">00:00</button><button class="mini" onclick="guide()">Итоги</button></div></header><small id="warn" class="yellow"></small><span id="soundState" style="align-self:center;height:18px;font-size:13px;color:#75efbf" aria-live="polite"></span><div id="map"></div><section id="stage">Открой файл в браузере с поддержкой JavaScript.</section><footer id="foot"></footer></main>
 <dialog id="panel"></dialog>
 <template id="art"><svg viewBox="0 0 540 440" class="cat" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="o" x2="0.4" y2="1"><stop stop-color="#6ce2ff"/><stop offset="1" stop-color="#5356da"/></linearGradient><linearGradient id="s" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#91c5f6"/></linearGradient><path id="spark" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16" fill="#ffda67"/></defs>
@@ -217,13 +244,9 @@ function reviewNotes(){
  let answeredList=a.filter(answered),still=a.filter(x=>answered(x)&&x.status!='first').map(x=>x.v)
  return '<p><b>Последний повтор</b> · самостоятельно '+answeredList.filter(x=>x.status=='first').length+' из '+answeredList.length+(still.length?' · Ещё потренировать — '+still.join(', '):'')+'</p>'
 }
-function guide(){
- let x=inGame()?cur():null
- modal('<h2>Учителю</h2>'+(x?'<details><summary>Показать ответ на карточку</summary><b>'+x.v+' '+(x.type=='read'?dict[x.v]:'')+'</b></details>'+(level<7?'<p>'+tips[level]+'</p>':''):'')+
+function guide(){modal('<h2>Итоги</h2>'+
  (level!=-2&&!state.ended?btn('Завершить урок','confirmEnd()','gold'):'')+(hard().length?btn('Повторим сложные буквы','repeatGame()','secondary'):'')+
- '<h3>Результаты урока</h3>'+report()+reviewNotes()+
- '<details><summary>План на 40 минут и управление</summary><p>Верхний ряд переключает этапы без награды. «Дальше» листает карточки. «Следующая планета» позволяет дать звезду за старание. «Не знаю» отмечает затруднение. После него нажми «Дальше». Ошибки и «Не знаю» в заданиях с буквами попадают в отдельную игру. Сначала идут буквы из «Не знаю».</p>'+tips.map((t,i)=>'<p><b>'+titles[i]+' · '+minutes[i]+' мин</b><br>'+t+'</p>').join('')+'</details><details><summary>Настройки и новый урок</summary><p>Слова с O '+(state.o?'включены':'отключены')+'. Уже оценённые слова сохранятся. Алфавит не изменится.</p>'+btn(state.o?'Убрать O из чтения':'Вернуть O в чтение','toggleO()')+'<p>Прогресс сохраняется в этом браузере на этом устройстве. После перезагрузки таймер на паузе.</p>'+btn('Новый урок','restart()')+'</details>')
-}
+ report()+reviewNotes()+btn('Новый урок','restart()'))}
 function toggleO(){
  let current=list(5)[state.pos[5]],prev=list(5),wasAll=state.size[5]==pool(5).length
  state.o=!state.o
