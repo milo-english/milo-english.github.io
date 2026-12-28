@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Star Cat · Для родителей</title><style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#214785,transparent 65%),#091533;color:#f5f8ff;font:17px/1.5 system-ui,sans-serif;min-height:100vh}main{margin:auto;max-width:620px;padding:28px 16px}header{font-weight:850;letter-spacing:2px;margin-bottom:20px}span,h2{color:#74f2d4}section{border-radius:26px;border:1px solid #ffffff33;background:#101d41db;padding:clamp(18px,4vw,34px)}h2{margin:0;font-size:24px}p{margin:15px 0}small,details{color:#cedbf8;font-size:15px}details{margin:18px 0}summary{cursor:pointer}button{border:1px solid #ffffff66;border-radius:16px;background:#253863;color:white;padding:14px;font:inherit;font-weight:700;width:100%;margin-top:10px}button.yes{background:#ffdb73;color:#141c3e}</style></head>
+<body><main><header>✦ STAR <span>CAT</span> · КАНИКУЛЫ</header><section aria-live="polite" id="box">Проверяем настройки…</section></main>
+<script>
+const token=(location.hash.match(/^#parent-([a-f0-9]{64})$/)||[])[1],box=document.getElementById('box')
+async function show(change){
+ if(!token||window.top!==window.self){box.textContent='Откройте полную персональную ссылку от преподавателя в отдельном окне.';return}
+ box.textContent='Проверяем настройки…'
+ let control=new AbortController(),timer=setTimeout(()=>control.abort(),12000)
+ try{
+ const response=await fetch('https://star-cat-holidays.dari3011.chatgpt.site/parent',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:control.signal,body:JSON.stringify({token,change})})
+ if(!response.ok)throw Error()
+ const {state,changed}=await response.json()
+ const title={pending:'Для родителей',on:'Передача разрешена',off:'Передача отключена'}[state]
+ box.innerHTML='<h2>'+title+'</h2>'+(changed?'<small>'+new Date(changed).toLocaleString('ru-RU')+'</small>':'')+'<p>'+(state==='on'?'Преподаватель получит новые результаты занятий. Ребёнок может открыть свою игровую ссылку на другом устройстве.':state==='off'?'Новые ответы остаются на устройстве ребёнка. Он может продолжать играть.':'Разрешаете передавать преподавателю результаты занятий ребёнка по его игровой ссылке? Играть можно при любом выборе.')+'</p><p>В отчёте за 30 дней видны даты, примерная длительность, задания, ответы, ошибки и завершённые миссии. Имя и запись голоса не передаются.</p><details><summary>Где хранятся результаты?</summary><p>Данные обрабатывает сервер Star Cat на star-cat-holidays.dari3011.chatgpt.site. Отчёт доступен по закрытой ссылке преподавателя. После отзыва ранее полученные ответы остаются в отчёте до конца 30-дневного срока.</p></details><small>Сохраните эту ссылку только для себя. По ней можно изменить решение в любой момент. У ребёнка своя ссылка.</small>'+(state!=='on'?'<button class="yes" id="allow">Разрешаю</button>':'')+(state!=='off'?'<button id="deny">'+(state==='on'?'Отозвать согласие':'Не разрешаю')+'</button>':'')
+ if(state!=='on')document.getElementById('allow').onclick=()=>show('on')
+ if(state!=='off')document.getElementById('deny').onclick=()=>show('off')
+ }catch{box.innerHTML='Не удалось проверить статус. Проверьте подключение и откройте ссылку целиком.<button onclick="show()">Проверить ещё раз</button>'}
+ finally{clearTimeout(timer)}
+}
+window.onhashchange=()=>location.reload()
+window.onpageshow=e=>{if(e.persisted)show()}
+show()
+</script></body></html>
